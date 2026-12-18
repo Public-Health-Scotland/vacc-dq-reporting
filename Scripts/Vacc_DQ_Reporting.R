@@ -327,7 +327,8 @@ CovVaxData <- odbc::dbGetQuery(conn, "select
                         from vaccination.vaccination_event_analysis
                         WHERE vacc_status='completed' 
                           AND vacc_type_target_disease='COVID-19'
-                          AND vacc_clinical_trial_flag='0' ")
+                          AND vacc_clinical_trial_flag='0'
+                               AND source_system_patient_id IS NOT NULL")
 
 ### CLEAN INVALID CHARACTERS FROM FREE-TEXT FIELDS IN EVENT ANALYSIS DATA
 CovVaxData$vacc_location_name <- textclean::replace_non_ascii(CovVaxData$vacc_location_name,replacement = "")
@@ -1132,7 +1133,8 @@ FluVaxData <- odbc::dbGetQuery(conn, "select
                         from vaccination.vaccination_event_analysis
                         WHERE vacc_status='completed' 
                           AND vacc_type_target_disease='Influenza (disorder)'
-                          AND vacc_clinical_trial_flag='0' ")
+                          AND vacc_clinical_trial_flag='0'
+                               AND source_system_patient_id IS NOT NULL")
 
 ### CLEAN INVALID CHARACTERS FROM FREE-TEXT FIELDS IN EVENT ANALYSIS DATA
 FluVaxData$vacc_location_name <- textclean::replace_non_ascii(FluVaxData$vacc_location_name,replacement = "")
@@ -1555,7 +1557,8 @@ HZVaxData <- odbc::dbGetQuery(conn, "select
                         age_at_vacc
                         from vaccination.vaccination_event_analysis
                         WHERE vacc_status='completed' 
-                          AND vacc_type_target_disease='Herpes zoster (disorder)' ")
+                          AND vacc_type_target_disease='Herpes zoster (disorder)'
+                              AND source_system_patient_id IS NOT NULL")
 
 ### CLEAN INVALID CHARACTERS FROM FREE-TEXT FIELDS IN EVENT ANALYSIS DATA
 HZVaxData$vacc_location_name <- textclean::replace_non_ascii(HZVaxData$vacc_location_name,replacement = "")
@@ -2066,7 +2069,8 @@ PneumVaxData <- odbc::dbGetQuery(conn, "select
                         age_at_vacc
                         from vaccination.vaccination_event_analysis
                         WHERE vacc_status='completed' 
-                          AND vacc_type_target_disease='Pneumococcal infectious disease (disorder)' ")
+                          AND vacc_type_target_disease='Pneumococcal infectious disease (disorder)'
+                                 AND source_system_patient_id IS NOT NULL")
 
 ### CLEAN INVALID CHARACTERS FROM FREE-TEXT FIELDS IN EVENT ANALYSIS DATA
 PneumVaxData$vacc_location_name <- textclean::replace_non_ascii(PneumVaxData$vacc_location_name,replacement = "")
@@ -2300,7 +2304,8 @@ rsv_vacc <- odbc::dbGetQuery(conn, "select
                         from vaccination.vaccination_event_analysis
                         WHERE vacc_status='completed' 
                           AND vacc_type_target_disease='Respiratory syncytial virus infection (disorder)'
-                          AND vacc_clinical_trial_flag='0' ")
+                          AND vacc_clinical_trial_flag='0'
+                             AND source_system_patient_id IS NOT NULL")
 
 ### CLEAN INVALID CHARACTERS FROM FREE-TEXT FIELDS IN EVENT ANALYSIS DATA
 rsv_vacc$vacc_location_name <- textclean::replace_non_ascii(rsv_vacc$vacc_location_name,replacement = "")
